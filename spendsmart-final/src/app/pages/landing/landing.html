@@ -1,0 +1,221 @@
+<!-- ═══════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-icon">💸</span>
+      <span class="logo-text">SpendSmart</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" (click)="goToLogin()">Sign In</button>
+      <button class="btn-primary" (click)="goToSignup()">Get Started Free</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">✨ Free forever — no credit card needed</div>
+
+    <h1 class="hero-title">
+      Take Control of<br/>
+      <span class="gradient-text">Your Money</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Track expenses, manage budgets, and visualize your financial health —
+      all in one beautiful dashboard. Stop wondering where your money went.
+    </p>
+
+    <div class="hero-cta">
+      <button class="btn-primary btn-lg" (click)="goToSignup()">
+        Start Tracking Free
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn-outline btn-lg" (click)="goToLogin()">
+        Sign In
+      </button>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="hero-stats">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Dashboard Preview Card -->
+  <div class="hero-preview">
+    <div class="preview-card">
+      <div class="preview-header">
+        <div class="preview-dot red"></div>
+        <div class="preview-dot yellow"></div>
+        <div class="preview-dot green"></div>
+        <span class="preview-title">SpendSmart Dashboard</span>
+      </div>
+      <div class="preview-body">
+        <div class="preview-row">
+          <div class="preview-metric">
+            <div class="metric-label">Total Spent</div>
+            <div class="metric-value red">₹24,850</div>
+          </div>
+          <div class="preview-metric">
+            <div class="metric-label">Total Income</div>
+            <div class="metric-value green">₹65,000</div>
+          </div>
+          <div class="preview-metric">
+            <div class="metric-label">Net Savings</div>
+            <div class="metric-value purple">₹40,150</div>
+          </div>
+        </div>
+        <div class="preview-chart">
+          <div class="chart-bar" style="height:60%;background:var(--primary)"></div>
+          <div class="chart-bar" style="height:80%;background:var(--accent)"></div>
+          <div class="chart-bar" style="height:45%;background:var(--success)"></div>
+          <div class="chart-bar" style="height:90%;background:var(--primary)"></div>
+          <div class="chart-bar" style="height:65%;background:var(--accent)"></div>
+          <div class="chart-bar" style="height:75%;background:var(--success)"></div>
+          <div class="chart-bar" style="height:50%;background:var(--primary)"></div>
+        </div>
+        <div class="preview-categories">
+          <div class="cat-row">
+            <span class="cat-dot" style="background:#7c3aed"></span>
+            <span class="cat-name">Food & Dining</span>
+            <span class="cat-bar-wrap"><span class="cat-bar" style="width:70%;background:#7c3aed"></span></span>
+            <span class="cat-pct">70%</span>
+          </div>
+          <div class="cat-row">
+            <span class="cat-dot" style="background:#22d3ee"></span>
+            <span class="cat-name">Transport</span>
+            <span class="cat-bar-wrap"><span class="cat-bar" style="width:45%;background:#22d3ee"></span></span>
+            <span class="cat-pct">45%</span>
+          </div>
+          <div class="cat-row">
+            <span class="cat-dot" style="background:#22c55e"></span>
+            <span class="cat-name">Shopping</span>
+            <span class="cat-bar-wrap"><span class="cat-bar" style="width:30%;background:#22c55e"></span></span>
+            <span class="cat-pct">30%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FEATURES
+════════════════════════════════════════════════════ -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-badge">Features</div>
+    <h2 class="section-title">Everything you need to manage money</h2>
+    <p class="section-sub">No spreadsheets. No confusion. Just clear, actionable insights.</p>
+
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card">
+          <div class="feature-icon">{{ f.icon }}</div>
+          <h3 class="feature-title">{{ f.title }}</h3>
+          <p class="feature-desc">{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════════════ -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-inner">
+    <div class="section-badge">Process</div>
+    <h2 class="section-title">Up and running in minutes</h2>
+    <p class="section-sub">Four simple steps to financial clarity.</p>
+
+    <div class="steps-grid">
+      @for (step of steps; track step.num) {
+        <div class="step-card">
+          <div class="step-num">{{ step.num }}</div>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-desc">{{ step.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready to take control of your finances?</h2>
+    <p class="cta-sub">Join thousands of users who track smarter with SpendSmart.</p>
+    <button class="btn-primary btn-lg" (click)="goToSignup()">
+      Create Free Account
+      <span class="btn-arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════════ -->
+<section class="faq" id="faq">
+  <div class="section-inner section-narrow">
+    <div class="section-badge">FAQ</div>
+    <h2 class="section-title">Common questions</h2>
+
+    <div class="faq-list">
+      @for (faq of faqs; track faq.q; let i = $index) {
+        <div class="faq-item" [class.open]="faq.open" (click)="toggleFaq(i)">
+          <div class="faq-question">
+            <span>{{ faq.q }}</span>
+            <span class="faq-icon">{{ faq.open ? '−' : '+' }}</span>
+          </div>
+          @if (faq.open) {
+            <div class="faq-answer">{{ faq.a }}</div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-icon">💸</span>
+      <span class="logo-text">SpendSmart</span>
+    </div>
+    <p class="footer-tagline">Track. Visualize. Save. Grow.</p>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#faq">FAQ</a>
+      <a (click)="goToLogin()" style="cursor:pointer">Sign In</a>
+      <a (click)="goToSignup()" style="cursor:pointer">Sign Up</a>
+    </div>
+    <p class="footer-copy">© 2026 SpendSmart. Built with ❤️ by Anuj Udaywal.</p>
+  </div>
+</footer>

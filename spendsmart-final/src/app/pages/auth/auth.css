@@ -1,0 +1,36 @@
+.page-content-inner {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .page-content-inner { padding: 16px; }
+}
+
+@media (max-width: 768px) {
+  .page-content-inner { padding: 12px; }
+}
+
+@media (max-width: 480px) {
+  .page-content-inner { padding: 8px; }
+}
+/* auth.css — add this style to your existing auth.css */
+
+.auth-back {
+  font-size: 13px;
+  color: #64748b;
+  cursor: pointer;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.auth-back:hover {
+  color: #94a3b8;
+}
